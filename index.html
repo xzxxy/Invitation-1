@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة زفاف</title>
+<!-- ✏️ (1) اسم الموقع اللي يطلع بالتبويب وبمعاينة الواتساب: غيّر "دعوة زفاف" فوق لشي مثل "زفاف علي وزينب" -->
+<meta property="og:title" content="دعوة زفاف">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== الألوان: تكدر تغيّرها من هنا بس (لون وردي + بنفسجي مثل الفيديو) ===== */
+  :root{
+    --bg:#fcf1f5; --card:#ffffffcc; --ink:#3d2748; --soft:#7b6585;
+    --lav:#8e6bb8; --lav-dark:#5e3d86; --rose:#e9adc4; --line:#e6d3e0;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{font-family:"Tajawal",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;
+       background-image:radial-gradient(circle at 20% 0%,#f7dcea 0,transparent 45%),radial-gradient(circle at 90% 60%,#e6dcf5 0,transparent 40%);}
+  body.locked{overflow:hidden}
+  h1,h2,.names{font-family:"Aref Ruqaa",serif}
+  main{max-width:480px;margin:0 auto;padding:32px 20px 60px;text-align:center}
+  section{margin:44px 0}
+  h2{font-size:1.5rem;color:var(--lav-dark);margin-bottom:14px}
+  h2::after{content:"";display:block;width:48px;height:2px;background:var(--rose);margin:8px auto 0}
+  .soft{color:var(--soft)}
+
+  /* ===== مقدمة الباب (يفتح لما تضغط الزر) ===== */
+  .intro{position:fixed;inset:0;overflow:hidden;z-index:50;display:flex;align-items:center;justify-content:center;
+         background:radial-gradient(circle at 50% 55%,#fff 0,#fbe3ee 40%,#e9dcf6 100%);transition:opacity .8s .9s}
+  .door{position:absolute;top:0;bottom:0;width:50%;
+        background:linear-gradient(90deg,#5a3418,#8a5530 45%,#6b4023);
+        box-shadow:inset 0 0 0 10px #4a2b14,inset 0 0 60px #0006;
+        transition:transform 1.6s cubic-bezier(.6,.05,.3,1)}
+  .door::before{content:"";position:absolute;inset:9% 12%;border:3px solid #c9a46a88;border-radius:90px 90px 6px 6px}
+  .door::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#d8b46a;box-shadow:0 0 8px #0008}
+  .door.l{left:0;transform-origin:left center}.door.l::after{right:14px}
+  .door.r{right:0;transform-origin:right center}.door.r::after{left:14px}
+  .intro.open .l{transform:perspective(1000px) rotateY(-80deg)}
+  .intro.open .r{transform:perspective(1000px) rotateY(80deg)}
+  .intro.open{opacity:0;pointer-events:none}
+  .intro button{position:relative;z-index:2;font:700 1.1rem "Tajawal";padding:14px 34px;border:0;border-radius:40px;
+        background:var(--lav-dark);color:#fff;cursor:pointer;box-shadow:0 6px 20px #0004;transition:opacity .3s}
+  .intro.open button{opacity:0}
+
+  /* ===== الأقسام ===== */
+  .basmala{font-family:"Aref Ruqaa";font-size:1.4rem;color:var(--lav-dark)}
+  .verse{font-family:"Aref Ruqaa";font-size:1.25rem;margin-top:14px;line-height:2.2}
+  .names{font-size:2.6rem;color:var(--lav-dark);line-height:1.5;margin:6px 0}
+  .names span{display:block;font-size:1.5rem;color:var(--rose)}
+  .parents{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;font-size:.95rem}
+  .parents b{display:block;font-weight:500;color:var(--soft);font-size:.85rem}
+  .count{display:flex;gap:10px;justify-content:center;direction:ltr}
+  .count div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px}
+  .count strong{display:block;font-size:1.7rem;font-family:"Tajawal";color:var(--lav-dark)}
+  .count small{color:var(--soft)}
+  .timeline{list-style:none;padding:0;text-align:right;border-right:2px solid var(--line);margin-right:14px}
+  .timeline li{position:relative;padding:6px 22px 6px 0;display:flex;justify-content:space-between}
+  .timeline li::before{content:"";position:absolute;right:-8px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:3px solid var(--bg)}
+  .timeline time{color:var(--soft)}
+  .btn{display:inline-block;margin:6px;padding:12px 24px;border-radius:30px;border:0;font:700 1rem "Tajawal";
+       text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--lav),var(--lav-dark));cursor:pointer}
+  .btn.alt{background:#fff;color:var(--lav-dark);border:1px solid var(--lav)}
+  .notes{list-style:none;padding:0;text-align:right}
+  .notes li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+  form{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:right}
+  label{display:block;font-weight:500;margin:12px 0 4px}
+  input[type=text],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choice label{margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer;background:#fff}
+  .choice input{display:none}
+  .choice input:checked+span{color:var(--lav-dark);font-weight:700}
+  .choice label:has(input:checked){border-color:var(--lav);background:#f1e8fa}
+  .hp{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}   /* فخ للبوتات، لا تحذفه */
+  #msg{margin-top:12px;text-align:center;min-height:1.6em}
+  :focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.door,.intro{transition-duration:.01s!important}}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- ================= مقدمة الباب ================= -->
+<div class="intro" id="intro">
+  <div class="door l"></div><div class="door r"></div>
+  <button id="openBtn">افتح الدعوة</button>
+</div>
+
+<main>
+
+  <!-- ================= الآية والبسملة (ما تحتاج تغيير) ================= -->
+  <section>
+    <p class="basmala">بسم الله الرحمن الرحيم</p>
+    <p class="verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+  </section>
+
+  <!-- ================= الأسماء =================
+       الأسماء تنكتب من CONFIG بالسكربت تحت، ما تغيّرها هنا -->
+  <section>
+    <h1 class="names"><span id="groom"></span><span style="font-size:1.3rem;color:var(--soft)">و</span><span id="bride"></span></h1>
+    <p class="soft" id="inviteText"></p>
+    <div class="parents">
+      <p><b>والدا العريس</b><span id="groomParents"></span></p>
+      <p><b>والدا العروس</b><span id="brideParents"></span></p>
+    </div>
+  </section>
+
+  <!-- ================= العدّاد التنازلي ================= -->
+  <section>
+    <h2>باقي على فرحنا</h2>
+    <p class="soft" id="dateText" style="margin-bottom:12px"></p>
+    <div class="count" aria-live="off">
+      <div><strong id="cD">0</strong><small>يوم</small></div>
+      <div><strong id="cH">0</strong><small>ساعة</small></div>
+      <div><strong id="cM">0</strong><small>دقيقة</small></div>
+      <div><strong id="cS">0</strong><small>ثانية</small></div>
+    </div>
+  </section>
+
+  <!-- ================= برنامج الحفل (من CONFIG.program) ================= -->
+  <section>
+    <h2>برنامج الحفل</h2>
+    <ul class="timeline" id="program"></ul>
+  </section>
+
+  <!-- ================= مكان الحفل ================= -->
+  <section>
+    <h2>مكان الحفل</h2>
+    <p style="font-size:1.2rem;font-weight:700" id="venueName"></p>
+    <p class="soft" id="venueCity"></p>
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">الموقع على الخريطة</a>
+    <a class="btn alt" id="callBtn">اتصال بالعريس</a>
+    <a class="btn alt" id="waBtn" target="_blank" rel="noopener">واتساب</a>
+  </section>
+
+  <!-- ================= تنويهات (من CONFIG.notes) ================= -->
+  <section>
+    <h2>تنويهات</h2>
+    <ul class="notes" id="notes"></ul>
+  </section>
+
+  <!-- ================= تأكيد الحضور =================
+       الفورم يرسل لـ /.netlify/functions/rsvp وهي تبعث الرسالة لبوت تليكرام -->
+  <section id="rsvp">
+    <h2>تأكيد الحضور</h2>
+    <form id="form" novalidate>
+      <label for="name">الاسم</label>
+      <input type="text" id="name" maxlength="60" required autocomplete="name">
+
+      <label>راح تحضر؟</label>
+      <div class="choice">
+        <label><input type="radio" name="status" value="yes" checked><span>إيه، أكيد</span></label>
+        <label><input type="radio" name="status" value="no"><span>ما أكدر</span></label>
+      </div>
+
+      <div id="countBox">
+        <label for="count">عدد الأشخاص (وياك)</label>
+        <select id="count"></select>
+      </div>
+
+      <label for="note">رسالة للعروسين (اختياري)</label>
+      <textarea id="note" rows="3" maxlength="300"></textarea>
+
+      <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="msg" role="status"></p>
+      <button class="btn" id="send" type="submit" style="width:100%;margin:8px 0 0">إرسال التأكيد</button>
+    </form>
+  </section>
+
+</main>
+
+<script>
+/* =====================================================================
+   ✏️✏️✏️  كل شي تغيّره بالدعوة هنا فقط. لا تلمس أي شي تحت هذا الصندوق  ✏️✏️✏️
+   ===================================================================== */
+const CONFIG = {
+
+  // ✏️ (2) اسم العريس (يطلع كبير بأعلى الدعوة)
+  groomName: "حمزة",
+
+  // ✏️ (3) اسم العروس
+  brideName: "فاطمة",
+
+  // ✏️ (4) والدا العريس (اكتب مثل ما تحب: نجل السيد فلان والسيدة فلانة)
+  groomParents: "نجل السيد (اكتب اسم الأب) والسيدة (اكتب اسم الأم)",
+
+  // ✏️ (5) والدا العروس
+  brideParents: "كريمة السيد (اكتب اسم الأب) والسيدة (اكتب اسم الأم)",
+
+  // ✏️ (6) نص الدعوة القصير تحت الأسماء
+  inviteText: "بقلوب مليانة فرح نفتح لكم باب فرحتنا، ونتشرف بحضوركم لمشاركتنا أجمل أيام حياتنا.",
+
+  // ✏️ (7) تاريخ ووقت الحفل. الصيغة بالضبط: سنة-شهر-يوم T ساعة:دقيقة:00+03:00
+  //     الساعة 24 ساعة. مثال: 7 مساءً = 19:00. (+03:00 يعني توقيت بغداد، لا تغيّره)
+  weddingDate: "2026-12-26T19:00:00+03:00",
+
+  // ✏️ (8) اسم القاعة
+  venueName: "قاعة بابل الكبرى",
+
+  // ✏️ (9) المنطقة/المدينة
+  venueCity: "بغداد - المنصور",
+
+  // ✏️ (10) رابط موقع القاعة. افتح القاعة بـ Google Maps > مشاركة > انسخ الرابط > الصقه هنا
+  mapUrl: "https://maps.google.com/?q=Baghdad",
+
+  // ✏️ (11) رقم العريس بالصيغة الدولية بدون + وبدون صفر البداية
+  //     مثال: 07701234567 يصير 9647701234567
+  groomPhone: "9647701234567",
+
+  // ✏️ (12) برنامج الحفل: كل سطر وقت + اسم الفقرة. زِد أو احذف أسطر مثل ما تريد
+  program: [
+    { time: "7:00 مساءً",  title: "استقبال الضيوف" },
+    { time: "7:45 مساءً",  title: "دخول العروسين" },
+    { time: "9:00 مساءً",  title: "العشاء" },
+  ],
+
+  // ✏️ (13) التنويهات (بين علامتي الاقتباس، وفاصلة بآخر كل سطر ما عدا الأخير)
+  notes: [
+    "نرجو الحضور قبل الموعد بنصف ساعة",
+    "الدعوة تشمل العائلة الكريمة",
+    "نعتذر عن استقبال الأطفال",
+  ],
+
+  // ✏️ (14) أكبر عدد أشخاص يكدر يختاره الضيف بتأكيد الحضور
+  maxGuests: 6,
+};
+/* ===================== نهاية الإعدادات. تحت هنا كود الموقع ===================== */
+
+
+const $ = id => document.getElementById(id);
+
+// --- تعبئة النصوص من CONFIG ---
+document.title = "زفاف " + CONFIG.groomName + " و" + CONFIG.brideName;
+$("groom").textContent = CONFIG.groomName;
+$("bride").textContent = CONFIG.brideName;
+$("groomParents").textContent = CONFIG.groomParents;
+$("brideParents").textContent = CONFIG.brideParents;
+$("inviteText").textContent = CONFIG.inviteText;
+$("venueName").textContent = CONFIG.venueName;
+$("venueCity").textContent = CONFIG.venueCity;
+$("mapBtn").href = CONFIG.mapUrl;
+$("callBtn").href = "tel:+" + CONFIG.groomPhone;
+$("waBtn").href = "https://wa.me/" + CONFIG.groomPhone;
+$("dateText").textContent = new Date(CONFIG.weddingDate).toLocaleString("ar-IQ",
+  { weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Baghdad" });
+
+CONFIG.program.forEach(p => {
+  const li = document.createElement("li");
+  li.innerHTML = "<span></span><time></time>";
+  li.children[0].textContent = p.title; li.children[1].textContent = p.time;
+  $("program").append(li);
+});
+CONFIG.notes.forEach(n => { const li = document.createElement("li"); li.textContent = n; $("notes").append(li); });
+for (let i = 1; i <= CONFIG.maxGuests; i++) $("count").add(new Option(i, i));
+
+// --- الباب ---
+$("openBtn").onclick = () => {
+  $("intro").classList.add("open");
+  document.body.classList.remove("locked");
+  setTimeout(() => $("intro").remove(), 2000);
+};
+
+// --- العدّاد التنازلي ---
+const target = new Date(CONFIG.weddingDate).getTime();
+function tick() {
+  let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  $("cD").textContent = Math.floor(s / 86400);
+  $("cH").textContent = Math.floor(s % 86400 / 3600);
+  $("cM").textContent = Math.floor(s % 3600 / 60);
+  $("cS").textContent = s % 60;
+}
+tick(); setInterval(tick, 1000);
+
+// --- تأكيد الحضور ---
+const form = $("form"), msg = $("msg");
+form.status.forEach(r => r.onchange = () => $("countBox").hidden = form.status.value === "no");
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  const name = $("name").value.trim();
+  if (!name) { msg.textContent = "اكتب اسمك أول."; $("name").focus(); return; }
+
+  $("send").disabled = true; msg.textContent = "جاري الإرسال...";
+  try {
+    const res = await fetch("/.netlify/functions/rsvp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        status: form.status.value,
+        count: form.status.value === "yes" ? Number($("count").value) : 0,
+        note: $("note").value.trim(),
+        website: $("website").value          // فخ البوتات
+      })
+    });
+    if (!res.ok) throw new Error(res.status);
+    msg.textContent = form.status.value === "yes" ? "وصل تأكيدك، ننطرك بكل شوق 💜" : "وصلنا ردك، الله يسعدك.";
+    form.querySelectorAll("input,select,textarea,button").forEach(el => el.disabled = true);
+  } catch (err) {
+    msg.textContent = "ما وصل التأكيد. جرّب مرة ثانية أو كلّم العريس مباشرة.";
+    $("send").disabled = false;
+  }
+};
+</script>
+<script src="door.js"></script>
+</body>
+</html>
